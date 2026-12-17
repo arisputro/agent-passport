@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$FOAL — The First Foal of DarkHorse</title>
+<meta name="description" content="FOAL is a fair-launch memecoin concept for DarkHorse: a little black foal in an oversized Knight helmet, raised by the Knights. 25% airdrop to Knights and Horseshoe holders by snapshot. No presale. Team 0%.">
+<style>
+:root{
+  --bg:#0b0a12; --bg2:#12101e; --card:#17142a; --card2:#1e1a36;
+  --ink:#f5f1e6; --muted:#b9b2cc; --line:#322b52;
+  --gold:#f2c14e; --gold2:#ffdf8a; --violet:#8b6cff; --mint:#5ee0b8;
+  --pink:#ff8fb2; --danger:#ff9d7a; --radius:22px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 500px at 85% -5%,rgba(139,108,255,.28),transparent 60%),
+  radial-gradient(700px 420px at -10% 30%,rgba(242,193,78,.14),transparent 55%),
+  var(--bg);
+  color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55}
+a{color:var(--gold2)}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--gold);color:#17120a;padding:8px 14px;border-radius:10px;z-index:99}
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,10,18,.82);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.brand .shoe{font-size:1.35rem}
+.brand b{color:var(--gold)}
+.nav-links{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:650;font-size:.95rem}
+.nav-links a:hover,.nav-links a:focus{color:var(--gold2)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:64px 0 44px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  padding:6px 12px;border-radius:999px;color:var(--gold2);font-weight:700;font-size:.85rem;letter-spacing:.03em}
+h1{font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.02;margin:18px 0 14px;letter-spacing:-.02em}
+h1 .foal{color:var(--gold)}
+.tagline{font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--ink);font-weight:650;max-width:34ch}
+.lede{color:var(--muted);max-width:58ch}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.badge{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:750;font-size:.92rem}
+.badge strong{color:var(--gold)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:850;border-radius:14px;
+  padding:14px 22px;font-size:1rem;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#e39a2d);color:#211704;box-shadow:0 10px 28px rgba(242,193,78,.28)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.fineprint{color:var(--muted);font-size:.86rem;margin-top:16px;max-width:60ch}
+.mascot-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:28px;padding:22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+.mascot-card::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:70%;
+  background:radial-gradient(closest-side,rgba(242,193,78,.25),transparent);pointer-events:none}
+.mascot-card svg{width:min(380px,88%);height:auto;position:relative}
+.mascot-caption{position:relative;color:var(--muted);font-weight:650}
+.mascot-caption b{color:var(--gold2)}
+.stars{position:absolute;inset:0;pointer-events:none;color:rgba(255,223,138,.55);font-size:14px}
+.stars span{position:absolute}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.bob{animation:bob 4.5s ease-in-out infinite;transform-origin:50% 60%}
+/* sections */
+section{padding:52px 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 10px;letter-spacing:-.01em}
+h2 .accent{color:var(--gold)}
+.sub{color:var(--muted);max-width:72ch;margin-top:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card h3{margin:6px 0 8px;font-size:1.18rem}
+.card p{color:var(--muted);margin:0}
+.icon{font-size:1.9rem;line-height:1}
+/* tokenomics */
+.tok-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start;margin-top:26px}
+.donut-wrap{text-align:center}
+.donut{width:min(300px,80vw);aspect-ratio:1;border-radius:50%;margin:8px auto;position:relative;
+  background:conic-gradient(var(--gold) 0 55%,var(--violet) 55% 80%,var(--mint) 80% 90%,var(--pink) 90% 95%,#6ea8ff 95% 100%)}
+.donut::after{content:"1B\A $FOAL";white-space:pre;position:absolute;inset:21%;border-radius:50%;
+  background:var(--bg2);display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:900;font-size:1.35rem;line-height:1.15}
+.legend{list-style:none;padding:0;margin:16px 0 0;text-align:left;display:grid;gap:8px;color:var(--muted)}
+.legend li{display:flex;gap:10px;align-items:center}
+.dot{width:14px;height:14px;border-radius:4px;flex:none}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold2);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+td{color:var(--muted)} td:first-child{color:var(--ink);font-weight:750}
+.pct{font-weight:900;color:var(--gold);white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.callout{border:1.5px dashed var(--gold);background:rgba(242,193,78,.08);border-radius:var(--radius);padding:20px 24px;margin-top:22px}
+.callout p{margin:6px 0;color:var(--muted)} .callout b{color:var(--gold2)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step::before{counter-increment:step;content:counter(step);display:inline-flex;width:34px;height:34px;
+  align-items:center;justify-content:center;border-radius:50%;background:var(--gold);color:#211704;font-weight:900;margin-bottom:10px}
+.step h3{margin:0 0 6px}.step p{color:var(--muted);margin:0;font-size:.95rem}
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px;align-items:start}
+.field{margin-bottom:20px}
+.field label{display:flex;justify-content:space-between;gap:12px;font-weight:800;margin-bottom:8px}
+.field label output{color:var(--gold)}
+.field .hint{color:var(--muted);font-size:.86rem;margin-top:6px}
+input[type=number]{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;
+  color:var(--ink);padding:12px 14px;font-size:1.05rem;font-weight:700}
+input[type=number]:focus{outline:2px solid var(--gold);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--gold);margin-top:10px}
+.result{background:linear-gradient(160deg,var(--card2),var(--card));border:1.5px solid var(--gold);
+  border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.result .big{font-size:clamp(2rem,5vw,2.9rem);font-weight:950;color:var(--gold);line-height:1.1;margin:4px 0}
+.result table td{padding:10px 6px}
+.capbar{height:12px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.capbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));width:0;transition:width .25s ease}
+.warn{display:none;border:1px solid var(--danger);color:var(--danger);border-radius:12px;padding:10px 14px;font-weight:700;margin-top:14px}
+.warn.show{display:block}
+.error{display:none;color:var(--danger);font-weight:750;margin-top:12px}
+.error.show{display:block}
+.preset-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chip{cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--ink);
+  border-radius:999px;padding:8px 14px;font-weight:750}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+/* roadmap */
+.timeline{margin-top:28px;display:grid;gap:0}
+.phase{display:grid;grid-template-columns:150px 34px 1fr;gap:14px}
+.phase .when{color:var(--gold2);font-weight:850;text-align:right;padding-top:20px}
+.phase .rail{position:relative}
+.phase .rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:var(--line)}
+.phase .rail::after{content:"🐴";position:absolute;left:50%;top:16px;transform:translateX(-50%);
+  background:var(--bg);border:2px solid var(--gold);border-radius:50%;width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;font-size:15px}
+.phase .body{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px}
+.phase h3{margin:0 0 6px}.phase p{color:var(--muted);margin:0}
+/* meme kit */
+.captions{display:grid;gap:12px;margin-top:18px}
+.caption{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg2);
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.caption span{font-weight:650}
+.copy-btn{flex:none;cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--gold2);
+  border-radius:10px;padding:8px 14px;font-weight:800}
+.copy-btn:hover{border-color:var(--gold)}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.swatch{cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:var(--bg2);color:var(--muted);font-weight:700;font-size:.82rem}
+.swatch i{display:block;width:56px;height:40px;border-radius:9px;margin-bottom:6px}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.dodont ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--gold);color:#211704;
+  font-weight:850;padding:12px 20px;border-radius:999px;transition:transform .25s ease;z-index:99;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:850;font-size:1.05rem}
+details p{color:var(--muted);margin:10px 0 2px}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:.92rem}
+footer .brand{margin-bottom:12px}
+@media(max-width:880px){
+  .hero,.tok-layout,.calc{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .grid2,.steps{grid-template-columns:1fr 1fr}
+  .hero{padding-top:40px}
+  .phase{grid-template-columns:26px 1fr}
+  .phase .when{display:none}
+}
+@media(max-width:560px){
+  .grid2,.steps,.dodont{grid-template-columns:1fr}
+  .nav-links{display:none}
+  table{font-size:.9rem}
+  th,td{padding:10px 6px}
+  .card{padding:18px}
+  .caption{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.bob{animation:none}.btn{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to airdrop calculator</a>
+<nav aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="shoe" aria-hidden="true">🧲</span><span>$<b>FOAL</b></span></a>
+    <div class="nav-links">
+      <a href="#lore">Lore</a><a href="#tokenomics">Tokenomics</a>
+      <a href="#calculator">Airdrop calculator</a><a href="#roadmap">Roadmap</a>
+      <a href="#memes">Meme kit</a><a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero" id="top">
+  <div>
+    <span class="eyebrow">⚔️ A community concept for DarkHorse's first memecoin</span>
+    <h1>Meet <span class="foal">$FOAL</span>,<br>the little Knight.</h1>
+    <p class="tagline">DarkHorse's first memecoin isn't a stallion yet. It's a foal — and the Knights raise it.</p>
+    <p class="lede">A tiny black foal wobbling around in an oversized Knight helmet, golden horseshoes
+      clopping on the castle floor. No presale, no VC, no team bag — just a fair launch and a quarter
+      of the whole supply handed back to the Knights and Horseshoe holders who built DarkHorse.</p>
+    <div class="badges" aria-label="Key facts">
+      <span class="badge"><strong>25%</strong> airdrop to Knights &amp; Horseshoe holders</span>
+      <span class="badge"><strong>55%</strong> fair launch</span>
+      <span class="badge">Team <strong>0%</strong></span>
+      <span class="badge">No presale · No VC</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-gold" href="#calculator">Estimate my airdrop 🧲</a>
+      <a class="btn btn-ghost" href="#tokenomics">See tokenomics</a>
+    </div>
+    <p class="fineprint">$FOAL is a contest concept, not an official DarkHorse token and not a promise
+      that it will be selected, launched, or listed anywhere. Memecoins are risky and can go to zero.
+      Nothing here is financial advice or a promise of returns.</p>
+  </div>
+
+  <div class="mascot-card">
+    <div class="stars" aria-hidden="true">
+      <span style="top:8%;left:10%">✦</span><span style="top:14%;right:12%">✦</span>
+      <span style="top:38%;left:5%">✧</span><span style="top:30%;right:6%">✧</span>
+      <span style="bottom:18%;left:12%">✦</span><span style="bottom:24%;right:10%">✦</span>
+    </div>
+    <!-- Mascot: black foal, oversized Knight helmet, golden horseshoes (inline SVG, no external assets) -->
+    <svg id="mascotSvg" class="bob" viewBox="0 0 400 380" role="img"
+         aria-label="A cute black foal wearing an oversized silver Knight helmet with a gold plume and golden horseshoes">
+      <ellipse cx="200" cy="342" rx="118" ry="18" fill="rgba(0,0,0,.35)"/>
+      <!-- tail -->
+      <path d="M292 218 q52 6 44 62 q-3 26 -22 34 q10 -44 -22 -78z" fill="#54478c"/>
+      <!-- legs -->
+      <g fill="#3a3166">
+        <rect x="138" y="258" width="26" height="66" rx="12"/>
+        <rect x="176" y="266" width="26" height="58" rx="12"/>
+        <rect x="232" y="266" width="26" height="58" rx="12"/>
+        <rect x="264" y="256" width="26" height="68" rx="12"/>
+      </g>
+      <!-- golden horseshoes -->
+      <g fill="none" stroke="#f2c14e" stroke-width="9" stroke-linecap="round">
+        <path d="M140 330 v-12 a11 11 0 0 1 22 0 v12"/>
+        <path d="M178 330 v-12 a11 11 0 0 1 22 0 v12"/>
+        <path d="M234 330 v-12 a11 11 0 0 1 22 0 v12"/>
+        <path d="M266 330 v-12 a11 11 0 0 1 22 0 v12"/>
+      </g>
+      <!-- body -->
+      <ellipse cx="212" cy="232" rx="96" ry="62" fill="#463b78"/>
+      <ellipse cx="196" cy="248" rx="62" ry="40" fill="#554a8c"/>
+      <!-- neck + head -->
+      <path d="M140 236 q-34 -58 -8 -104 l58 -8 q26 58 8 112z" fill="#463b78"/>
+      <ellipse cx="128" cy="138" rx="52" ry="46" fill="#4e4282" transform="rotate(-14 128 138)"/>
+      <!-- muzzle -->
+      <ellipse cx="92" cy="168" rx="30" ry="24" fill="#6657a3" transform="rotate(-14 92 168)"/>
+      <circle cx="80" cy="172" r="4.5" fill="#0b0a12"/><circle cx="98" cy="180" r="4.5" fill="#0b0a12"/>
+      <path d="M78 190 q12 8 26 2" fill="none" stroke="#0b0a12" stroke-width="4" stroke-linecap="round"/>
+      <!-- blush + eye peeking under helmet -->
+      <ellipse cx="128" cy="168" rx="11" ry="7" fill="#ff8fb2" opacity=".65"/>
+      <circle cx="124" cy="140" r="9" fill="#fff"/><circle cx="126" cy="141" r="5" fill="#14101f"/>
+      <circle cx="128" cy="138" r="1.8" fill="#fff"/>
+      <!-- ear -->
+      <path d="M158 92 l10 -30 16 24z" fill="#463b78"/><path d="M162 90 l6 -18 9 14z" fill="#ff8fb2" opacity=".7"/>
+      <!-- oversized knight helmet -->
+      <g>
+        <path d="M196 26 q34 4 30 34 q-2 14 -16 18 l-4 -30 q-16 -8 -10 -22z" fill="#f2c14e"/>
+        <path d="M84 118 a66 62 0 0 1 128 -22 q10 34 -6 58 l-116 8 q-14 -18 -6 -44z" fill="#c9cede"/>
+        <path d="M84 118 a66 62 0 0 1 128 -22 q4 14 2 28 l-132 10 q-4 -8 2 -16z" fill="#e6eaf5"/>
+        <rect x="86" y="150" width="122" height="16" rx="8" fill="#9aa3ba" transform="rotate(-4 147 158)"/>
+        <g fill="#39415c">
+          <rect x="104" y="118" width="9" height="26" rx="4.5" transform="rotate(-4 108 131)"/>
+          <rect x="126" y="116" width="9" height="26" rx="4.5" transform="rotate(-4 130 129)"/>
+          <rect x="148" y="114" width="9" height="26" rx="4.5" transform="rotate(-4 152 127)"/>
+          <rect x="170" y="112" width="9" height="26" rx="4.5" transform="rotate(-4 174 125)"/>
+        </g>
+        <circle cx="147" cy="84" r="9" fill="#f2c14e"/><circle cx="147" cy="84" r="4" fill="#b97e14"/>
+      </g>
+      <!-- tiny shield with horseshoe -->
+      <g transform="translate(300 262)">
+        <path d="M0 -34 h44 v26 q0 30 -22 42 q-22 -12 -22 -42z" fill="#8b6cff" stroke="#f2c14e" stroke-width="4"/>
+        <path d="M10 16 v-14 a12 12 0 0 1 24 0 v14" fill="none" stroke="#ffdf8a" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <p class="mascot-caption">Sir Clopsalot, age: <b>foal</b>. Helmet size: <b>eventually</b>.<br>
+      The artwork grows up at every milestone — if the Knights raise him there.</p>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="lore">
+  <h2>Why a <span class="accent">foal</span>?</h2>
+  <p class="sub">Every stallion was once all legs and no balance. DarkHorse's first memecoin shouldn't
+    pretend to be a finished warhorse — it should be the foal the whole kingdom watches grow up.</p>
+  <div class="grid3">
+    <article class="card"><div class="icon" aria-hidden="true">🍼</div>
+      <h3>Born, not bought</h3>
+      <p>No presale, no VC round, no insider bag. $FOAL starts at the same starting line as everyone
+        else: a fair launch, with the team buying on the curve like any other Knight.</p></article>
+    <article class="card"><div class="icon" aria-hidden="true">⚔️</div>
+      <h3>Raised by Knights</h3>
+      <p>25% of supply goes back to DarkHorse Knights and Horseshoe holders by snapshot — whether or
+        not they vote for $FOAL. The community that built the kingdom raises its first foal.</p></article>
+    <article class="card"><div class="icon" aria-hidden="true">🌱</div>
+      <h3>Grows in public</h3>
+      <p>The mascot artwork literally grows up at community milestones: first steps, first gallop,
+        first Derby. Progress you can see, meme, and sticker — not promises you have to trust.</p></article>
+  </div>
+</section>
+
+<section class="wrap" id="tokenomics">
+  <h2>Tokenomics: <span class="accent">1 billion, no funny business</span></h2>
+  <p class="sub">Total supply is fixed at <strong>1,000,000,000 $FOAL</strong>. The split is designed so the
+    community that made DarkHorse gets a real share, dumping is slowed by vesting and a per-wallet cap,
+    and the team starts with exactly zero.</p>
+  <div class="tok-layout">
+    <div class="card donut-wrap">
+      <div class="donut" role="img" aria-label="Donut chart: 55 percent fair launch, 25 percent airdrop, 10 percent community rewards, 5 percent locked liquidity reserve, 5 percent treasury"></div>
+      <ul class="legend">
+        <li><span class="dot" style="background:var(--gold)"></span>55% Fair launch</li>
+        <li><span class="dot" style="background:var(--violet)"></span>25% Knights &amp; Horseshoe airdrop</li>
+        <li><span class="dot" style="background:var(--mint)"></span>10% Community rewards</li>
+        <li><span class="dot" style="background:var(--pink)"></span>5% Locked liquidity reserve</li>
+        <li><span class="dot" style="background:#6ea8ff"></span>5% Treasury (vested)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Allocation</th><th>Share</th><th>Amount</th><th>Rules</th></tr></thead>
+        <tbody>
+          <tr><td>Fair launch / public liquidity</td><td class="pct">55%</td><td>550M</td>
+            <td>Open to everyone on the same terms. No presale, no VC.<div class="bar"><i style="width:55%;background:var(--gold)"></i></div></td></tr>
+          <tr><td>Airdrop — Knights &amp; Horseshoe holders</td><td class="pct">25%</td><td>250M</td>
+            <td>Snapshot-based, <strong>no vote required</strong>. 70% proportional to Horseshoes +
+              30% split evenly per Knight. Cap 0.25% of supply (2.5M) per wallet.
+              Vesting: 40% at TGE, remaining 60% linear over 60 days.
+              <div class="bar"><i style="width:25%;background:var(--violet)"></i></div></td></tr>
+          <tr><td>Community rewards &amp; meme contests</td><td class="pct">10%</td><td>100M</td>
+            <td>Vested over 6 months, held in multisig, spent only on public community rewards.
+              <div class="bar"><i style="width:10%;background:var(--mint)"></i></div></td></tr>
+          <tr><td>Liquidity reserve (locked)</td><td class="pct">5%</td><td>50M</td>
+            <td>Locked reserve to deepen liquidity over time — not a listing promise.
+              <div class="bar"><i style="width:5%;background:var(--pink)"></i></div></td></tr>
+          <tr><td>Treasury</td><td class="pct">5%</td><td>50M</td>
+            <td>6-month cliff, then 12-month vesting, multisig. For ops the community can audit.
+              <div class="bar"><i style="width:5%;background:#6ea8ff"></i></div></td></tr>
+          <tr><td>Team</td><td class="pct">0%</td><td>0</td>
+            <td>Zero allocation. The team buys on the curve like everyone else, or not at all.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout">
+    <p><b>Anti-dump by design:</b> the 0.25% per-wallet cap (2,500,000 $FOAL) stops whales from
+      swallowing the airdrop, and 40%-at-TGE + 60-day linear vesting means nobody can dump a full
+      allocation on day one.</p>
+    <p><b>Unclaimed after 60 days</b> goes to burn and/or liquidity — announced publicly before it happens,
+      never quietly redirected to the team.</p>
+  </div>
+
+  <h2 style="margin-top:48px">How the <span class="accent">airdrop</span> works</h2>
+  <div class="steps">
+    <div class="step"><h3>Snapshot</h3><p>A snapshot of Knights and Horseshoe holders is taken.
+      The exact snapshot timing and mechanics are to be confirmed with the DarkHorse platform —
+      no date is promised here.</p></div>
+    <div class="step"><h3>No vote needed</h3><p>Eligibility does <strong>not</strong> depend on voting
+      for $FOAL. Vote for whoever you believe in; the foal still remembers who raised the kingdom.</p></div>
+    <div class="step"><h3>70 / 30 split</h3><p>Of the 250M pool: 175M is shared proportionally to
+      Horseshoes held, and 75M is split evenly per Knight — so small holders aren't crowded out.</p></div>
+    <div class="step"><h3>Cap + vesting</h3><p>Maximum 2.5M $FOAL per wallet. 40% unlocks at TGE,
+      the other 60% vests linearly over 60 days (1% of your allocation per day).</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="calculator">
+  <h2>Airdrop <span class="accent">calculator</span> 🧲</h2>
+  <p class="sub">Estimate your share of the 250M pool. Enter your Horseshoes and Knight count, plus the
+    snapshot totals you want to assume. The defaults below are <strong>illustrative placeholders</strong>,
+    not real snapshot data — final numbers depend on the actual snapshot confirmed with the platform.</p>
+
+  <div class="calc">
+    <form class="card" id="calcForm" novalidate>
+      <div class="field">
+        <label for="myHorseshoes">Your Horseshoes <output id="myHorseshoesOut">100</output></label>
+        <input type="number" id="myHorseshoes" min="0" step="1" value="100" inputmode="numeric">
+        <input type="range" id="myHorseshoesRange" min="0" max="5000" step="10" value="100" aria-label="Your Horseshoes slider">
+        <p class="hint">Drives the 70% proportional pool (175M $FOAL).</p>
+      </div>
+      <div class="field">
+        <label for="myKnights">Your Knights <output id="myKnightsOut">1</output></label>
+        <input type="number" id="myKnights" min="0" step="1" value="1" inputmode="numeric">
+        <input type="range" id="myKnightsRange" min="0" max="20" step="1" value="1" aria-label="Your Knights slider">
+        <p class="hint">Drives the 30% even-split pool (75M $FOAL), shared per Knight.</p>
+      </div>
+      <div class="field">
+        <label for="totalHorseshoes">Total eligible Horseshoes (assumption)</label>
+        <input type="number" id="totalHorseshoes" min="1" step="1" value="10000" inputmode="numeric">
+        <p class="hint">Placeholder — replace with the real snapshot total when announced.</p>
+      </div>
+      <div class="field">
+        <label for="totalKnights">Total eligible Knights (assumption)</label>
+        <input type="number" id="totalKnights" min="1" step="1" value="500" inputmode="numeric">
+        <p class="hint">Placeholder — replace with the real snapshot total when announced.</p>
+      </div>
+      <div class="preset-row" aria-label="Presets">
+        <button type="button" class="chip" data-preset="small">Small holder</button>
+        <button type="button" class="chip" data-preset="knight">1 Knight, no Horseshoes</button>
+        <button type="button" class="chip" data-preset="whale">Whale (hits the cap)</button>
+      </div>
+      <p class="error" id="calcError" role="alert"></p>
+    </form>
+
+    <div class="result" aria-live="polite">
+      <div>Your estimated airdrop</div>
+      <div class="big" id="resTotal">—</div>
+      <div id="resShare" style="color:var(--muted)">—</div>
+      <div class="capbar" aria-hidden="true"><i id="capFill"></i></div>
+      <div style="color:var(--muted);font-size:.88rem" id="capLabel">Cap: 2,500,000 $FOAL per wallet (0.25% of supply)</div>
+      <table>
+        <tbody>
+          <tr><td>Proportional share (70% pool)</td><td id="resProp">—</td></tr>
+          <tr><td>Even Knight share (30% pool)</td><td id="resFlat">—</td></tr>
+          <tr><td>Before cap</td><td id="resRaw">—</td></tr>
+          <tr><td>Unlocked at TGE (40%)</td><td id="resTge">—</td></tr>
+          <tr><td>Vesting per day (60% ÷ 60 days)</td><td id="resDaily">—</td></tr>
+          <tr><td>Fully vested</td><td>Day 60 after TGE</td></tr>
+        </tbody>
+      </table>
+      <p class="warn" id="capWarn">🧢 Cap applied — your raw share exceeds 2,500,000 $FOAL, so it is
+        trimmed to the per-wallet maximum. The excess stays in the pool for everyone else.</p>
+      <p class="fineprint">Estimate only. It assumes the 70/30 split, the 2.5M cap applied to your
+        combined allocation, and the snapshot totals you entered. It is not a guarantee of eligibility,
+        allocation, launch, listing, or value.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="roadmap">
+  <h2>Roadmap: <span class="accent">first steps to first gallop</span></h2>
+  <p class="sub">Honest sequencing, no dates we can't control. Each phase only starts if the previous
+    one actually happens — starting with the Knights' vote.</p>
+  <div class="timeline">
+    <div class="phase"><div class="when">Pre-vote</div><div class="rail"></div><div class="body">
+      <h3>🐣 Hatch the foal</h3><p>This website, the airdrop calculator, meme kit and sticker pack —
+        so Knights can judge the concept on real artifacts, not a pitch deck.</p></div></div>
+    <div class="phase"><div class="when">If selected</div><div class="rail"></div><div class="body">
+      <h3>⚔️ Fair launch + snapshot</h3><p>Confirm snapshot mechanics with the DarkHorse platform,
+        publish the eligibility list for public checking, then open the fair launch and airdrop claim
+        (40% at TGE, 60% over 60 days).</p></div></div>
+    <div class="phase"><div class="when">Season 1</div><div class="rail"></div><div class="body">
+      <h3>🎨 “Raise the Foal” meme contest</h3><p>Community rewards pool funds a meme and sticker
+        contest. Best art becomes official sticker packs; the foal's artwork grows a stage.</p></div></div>
+    <div class="phase"><div class="when">Season 1</div><div class="rail"></div><div class="body">
+      <h3>🏇 The First Derby</h3><p>A content race season: Knight stables, foal-vs-foal meme brackets,
+        and a golden horseshoe trophy for the community's champion creator.</p></div></div>
+    <div class="phase"><div class="when">Day 60+</div><div class="rail"></div><div class="body">
+      <h3>🔥 Unclaimed cleanup</h3><p>Any airdrop still unclaimed after 60 days is burned and/or added
+        to liquidity, announced publicly in advance with on-chain proof.</p></div></div>
+    <div class="phase"><div class="when">Later</div><div class="rail"></div><div class="body">
+      <h3>🌾 Growing up</h3><p>Milestone artwork stages (foal → yearling → stallion), more community
+        seasons, and — only if the community and liquidity genuinely support it — exploring further
+        listings. <strong>No listing is promised.</strong></p></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="memes">
+  <h2>Meme kit: <span class="accent">raise him loud</span> 📣</h2>
+  <p class="sub">Everything a Knight needs to post the foal. Download the mascot, copy a caption,
+    steal the palette. Making memes is free and always will be.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>🎨 Mascot &amp; palette</h3>
+      <p>The official foal, straight from this page — no watermarks, remix him freely.</p>
+      <p style="margin-top:16px"><button class="btn btn-gold" id="downloadMascot" type="button">Download mascot (SVG)</button></p>
+      <div class="swatches" aria-label="Brand colors, click to copy">
+        <button class="swatch" type="button" data-copy="#0B0A12"><i style="background:#0B0A12"></i>Stable Night<br>#0B0A12</button>
+        <button class="swatch" type="button" data-copy="#F2C14E"><i style="background:#F2C14E"></i>Horseshoe Gold<br>#F2C14E</button>
+        <button class="swatch" type="button" data-copy="#8B6CFF"><i style="background:#8B6CFF"></i>Knight Violet<br>#8B6CFF</button>
+        <button class="swatch" type="button" data-copy="#5EE0B8"><i style="background:#5EE0B8"></i>Pasture Mint<br>#5EE0B8</button>
+        <button class="swatch" type="button" data-copy="#FF8FB2"><i style="background:#FF8FB2"></i>Foal Blush<br>#FF8FB2</button>
+      </div>
+      <div class="dodont">
+        <div><strong style="color:var(--mint)">Do ✅</strong>
+          <ul><li>Oversized helmet, always</li><li>Golden horseshoes</li><li>Wobbly first-steps energy</li><li>Knights as proud parents</li></ul></div>
+        <div><strong style="color:var(--danger)">Don't ❌</strong>
+          <ul><li>Price charts / “100x” talk</li><li>Fake DarkHorse announcements</li><li>Promising listings or returns</li><li>Making him a grown stallion (yet)</li></ul></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>💬 Copy-paste captions</h3>
+      <div class="captions">
+        <div class="caption"><span>DarkHorse's first memecoin isn't a stallion yet. It's a foal — and the Knights raise it. $FOAL 🐴⚔️</span>
+          <button class="copy-btn" type="button" data-copy="DarkHorse's first memecoin isn't a stallion yet. It's a foal — and the Knights raise it. $FOAL 🐴⚔️">Copy</button></div>
+        <div class="caption"><span>Helmet: too big. Legs: too wobbly. Community allocation: 25%. $FOAL</span>
+          <button class="copy-btn" type="button" data-copy="Helmet: too big. Legs: too wobbly. Community allocation: 25%. $FOAL">Copy</button></div>
+        <div class="caption"><span>Team allocation 0%. The foal eats last, after the Knights. 🧲 $FOAL</span>
+          <button class="copy-btn" type="button" data-copy="Team allocation 0%. The foal eats last, after the Knights. 🧲 $FOAL">Copy</button></div>
+        <div class="caption"><span>Every stallion was once a foal nobody believed in. Raise the foal. $FOAL 🌱</span>
+          <button class="copy-btn" type="button" data-copy="Every stallion was once a foal nobody believed in. Raise the foal. $FOAL 🌱">Copy</button></div>
+        <div class="caption"><span>Sir Clopsalot reporting for duty. Eventually. The helmet is heavy. $FOAL</span>
+          <button class="copy-btn" type="button" data-copy="Sir Clopsalot reporting for duty. Eventually. The helmet is heavy. $FOAL">Copy</button></div>
+      </div>
+      <h3 style="margin-top:24px">🏷️ Sticker phrases</h3>
+      <p>“clop clop” · “helmet day” · “raise the foal” · “first steps” · “golden horseshoe” ·
+        “knight dad energy” · “wobble now, gallop later”</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="faq">
+  <h2>FAQ</h2>
+  <p class="sub">Straight answers, including the uncomfortable ones.</p>
+  <details><summary>Do I have to vote for $FOAL to get the airdrop?</summary>
+    <p>No. The airdrop is snapshot-based for Knights and Horseshoe holders with no vote requirement.
+      Vote for the concept you genuinely believe in — eligibility doesn't depend on it.</p></details>
+  <details><summary>Who is eligible, and when is the snapshot?</summary>
+    <p>DarkHorse Knights and Horseshoe holders at snapshot time. The exact snapshot timing and
+      allocation mechanics still need to be confirmed with the DarkHorse platform, so no date is
+      announced or promised on this page. Beware anyone claiming a snapshot date that isn't from
+      official DarkHorse channels.</p></details>
+  <details><summary>How is my allocation calculated?</summary>
+    <p>From the 250M pool: 70% (175M) is split proportionally to Horseshoes held, 30% (75M) is split
+      evenly per Knight. Your combined allocation is capped at 0.25% of total supply — 2,500,000 $FOAL
+      per wallet. Try the calculator above with your own assumptions.</p></details>
+  <details><summary>When can I claim, and what is the vesting?</summary>
+    <p>If $FOAL is selected and launched: 40% of your allocation unlocks at TGE, and the remaining 60%
+      vests linearly over 60 days (1% of your allocation per day). Anything unclaimed after 60 days
+      goes to burn and/or liquidity, announced publicly beforehand.</p></details>
+  <details><summary>Is there a presale or a team allocation?</summary>
+    <p>No presale, no VC, and the team allocation is 0%. 55% is fair launch, 25% is the community
+      airdrop, 10% community rewards (6-month vesting, multisig), 5% locked liquidity reserve, and
+      5% treasury (6-month cliff + 12-month vesting, multisig).</p></details>
+  <details><summary>Is $FOAL an official DarkHorse token?</summary>
+    <p>No. $FOAL is a community concept created for DarkHorse's first-memecoin contest. It is not
+      affiliated with or endorsed by DarkHorse, and selection is decided by Knight and Horseshoe
+      holder voting — there is no guarantee $FOAL is chosen or ever launches.</p></details>
+  <details><summary>Will $FOAL be listed on exchanges? Will it go up?</summary>
+    <p>Nobody can promise that, and we won't. No listing and no return is promised or implied.
+      Memecoins are highly risky and can lose all value. Never spend money you can't afford to lose,
+      and treat anyone guaranteeing profits as a scammer.</p></details>
+  <details><summary>What happens if $FOAL isn't selected?</summary>
+    <p>Then the foal stays a foal: the website, calculator, and meme kit remain as a community
+      artifact, no token is launched under this concept, and no one owes anyone anything. The Knights
+      will have chosen their first memecoin — which is the whole point of the contest.</p></details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="shoe" aria-hidden="true">🧲</span><span>$<b>FOAL</b></span></a>
+    <p>DarkHorse's first memecoin isn't a stallion yet. It's a foal — and the Knights raise it.</p>
+    <p><strong>Disclaimer:</strong> $FOAL is an unofficial community concept for a memecoin contest.
+      It is not affiliated with or endorsed by DarkHorse. Nothing on this page is financial advice,
+      an offer to sell tokens, or a promise of selection, launch, listing, liquidity, or returns.
+      Tokenomics and airdrop mechanics shown here are a proposal and may change if the platform's
+      launchpad rules require it. Cryptocurrency and memecoins are volatile and can go to zero —
+      do your own research.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+<script>
+"use strict";
+/* ===== Airdrop calculator core (pure function, unit-testable) =====
+   Pool: 250,000,000 (25% of 1B supply)
+   - 70% = 175,000,000 proportional to Horseshoes
+   - 30% =  75,000,000 split evenly per Knight
+   - Combined allocation capped at 0.25% of supply = 2,500,000 per wallet
+   - Vesting: 40% at TGE, remaining 60% linear over 60 days        */
+var FOAL = {
+  SUPPLY: 1000000000,
+  POOL: 250000000,
+  PROP_POOL: 175000000,
+  FLAT_POOL: 75000000,
+  CAP: 2500000,
+  TGE_RATE: 0.40,
+  VEST_DAYS: 60
+};
+function calculateAirdrop(input) {
+  var myHorseshoes = Number(input.myHorseshoes);
+  var myKnights = Number(input.myKnights);
+  var totalHorseshoes = Number(input.totalHorseshoes);
+  var totalKnights = Number(input.totalKnights);
+  var fields = [myHorseshoes, myKnights, totalHorseshoes, totalKnights];
+  for (var i = 0; i < fields.length; i++) {
+    if (!isFinite(fields[i]) || fields[i] < 0) {
+      return { ok: false, error: "All values must be numbers of 0 or more." };
+    }
+  }
+  if (totalHorseshoes <= 0 && myHorseshoes > 0) {
+    return { ok: false, error: "Total eligible Horseshoes must be at least your own amount." };
+  }
+  if (totalKnights <= 0 && myKnights > 0) {
+    return { ok: false, error: "Total eligible Knights must be at least your own count." };
+  }
+  if (myHorseshoes > totalHorseshoes) {
+    return { ok: false, error: "Your Horseshoes can't exceed the total eligible Horseshoes." };
+  }
+  if (myKnights > totalKnights) {
+    return { ok: false, error: "Your Knights can't exceed the total eligible Knights." };
+  }
+  var proportional = totalHorseshoes > 0
+    ? FOAL.PROP_POOL * (myHorseshoes / totalHorseshoes) : 0;
+  var flat = totalKnights > 0
+    ? FOAL.FLAT_POOL * (myKnights / totalKnights) : 0;
+  var raw = proportional + flat;
+  var capped = raw > FOAL.CAP;
+  var total = capped ? FOAL.CAP : raw;
+  var tge = total * FOAL.TGE_RATE;
+  var daily = (total * (1 - FOAL.TGE_RATE)) / FOAL.VEST_DAYS;
+  return {
+    ok: true,
+    proportional: proportional,
+    flat: flat,
+    raw: raw,
+    capped: capped,
+    excess: capped ? raw - FOAL.CAP : 0,
+    total: total,
+    shareOfSupplyPct: (total / FOAL.SUPPLY) * 100,
+    shareOfPoolPct: (total / FOAL.POOL) * 100,
+    tge: tge,
+    daily: daily,
+    vestedByDay: function (day) {
+      var d = Math.max(0, Math.min(FOAL.VEST_DAYS, Number(day) || 0));
+      return tge + daily * d;
+    }
+  };
+}
+
+/* ===== UI wiring ===== */
+function fmt(n) {
+  return Math.floor(n).toLocaleString("en-US");
+}
+function $(id) { return document.getElementById(id); }
+
+function render() {
+  var input = {
+    myHorseshoes: $("myHorseshoes").value,
+    myKnights: $("myKnights").value,
+    totalHorseshoes: $("totalHorseshoes").value,
+    totalKnights: $("totalKnights").value
+  };
+  $("myHorseshoesOut").textContent = Number(input.myHorseshoes || 0).toLocaleString("en-US");
+  $("myKnightsOut").textContent = Number(input.myKnights || 0).toLocaleString("en-US");
+  var r = calculateAirdrop(input);
+  var err = $("calcError");
+  if (!r.ok) {
+    err.textContent = "⚠️ " + r.error;
+    err.classList.add("show");
+    $("resTotal").textContent = "—";
+    $("resShare").textContent = "Fix the inputs to see your estimate.";
+    ["resProp","resFlat","resRaw","resTge","resDaily"].forEach(function (id) { $(id).textContent = "—"; });
+    $("capFill").style.width = "0%";
+    $("capWarn").classList.remove("show");
+    return;
+  }
+  err.classList.remove("show");
+  $("resTotal").textContent = fmt(r.total) + " $FOAL";
+  $("resShare").textContent = r.shareOfSupplyPct.toFixed(4) + "% of total supply · " +
+    r.shareOfPoolPct.toFixed(3) + "% of the 250M airdrop pool";
+  $("resProp").textContent = fmt(r.proportional) + " $FOAL";
+  $("resFlat").textContent = fmt(r.flat) + " $FOAL";
+  $("resRaw").textContent = fmt(r.raw) + " $FOAL" + (r.capped ? " (capped)" : "");
+  $("resTge").textContent = fmt(r.tge) + " $FOAL";
+  $("resDaily").textContent = fmt(r.daily) + " $FOAL / day";
+  $("capFill").style.width = Math.min(100, (r.total / FOAL.CAP) * 100) + "%";
+  $("capLabel").textContent = "Cap: 2,500,000 $FOAL per wallet (0.25% of supply) — you are at " +
+    Math.min(100, (r.total / FOAL.CAP) * 100).toFixed(1) + "% of the cap";
+  $("capWarn").classList.toggle("show", r.capped);
+}
+
+function syncPair(numberId, rangeId) {
+  var num = $(numberId), range = $(rangeId);
+  num.addEventListener("input", function () {
+    if (Number(num.value) <= Number(range.max)) range.value = num.value || 0;
+    render();
+  });
+  range.addEventListener("input", function () { num.value = range.value; render(); });
+}
+syncPair("myHorseshoes", "myHorseshoesRange");
+syncPair("myKnights", "myKnightsRange");
+$("totalHorseshoes").addEventListener("input", render);
+$("totalKnights").addEventListener("input", render);
+$("calcForm").addEventListener("submit", function (e) { e.preventDefault(); });
+
+var PRESETS = {
+  small:  { myHorseshoes: 10,   myKnights: 0, totalHorseshoes: 10000, totalKnights: 500 },
+  knight: { myHorseshoes: 0,    myKnights: 1, totalHorseshoes: 10000, totalKnights: 500 },
+  whale:  { myHorseshoes: 5000, myKnights: 5, totalHorseshoes: 10000, totalKnights: 500 }
+};
+document.querySelectorAll("[data-preset]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var p = PRESETS[btn.getAttribute("data-preset")];
+    Object.keys(p).forEach(function (k) { $(k).value = p[k]; });
+    $("myHorseshoesRange").value = Math.min(p.myHorseshoes, 5000);
+    $("myKnightsRange").value = Math.min(p.myKnights, 20);
+    render();
+  });
+});
+
+/* ===== Meme kit: copy + download ===== */
+var toastTimer = null;
+function toast(msg) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1800);
+}
+document.querySelectorAll("[data-copy]").forEach(function (el) {
+  el.addEventListener("click", function () {
+    var text = el.getAttribute("data-copy");
+    function done() { toast("Copied: " + (text.length > 42 ? text.slice(0, 42) + "…" : text)); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+});
+function fallbackCopy(text) {
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+  document.body.removeChild(ta);
+}
+$("downloadMascot").addEventListener("click", function () {
+  var svg = $("mascotSvg").cloneNode(true);
+  svg.removeAttribute("class");
+  svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  var blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "foal-mascot.svg";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  toast("Mascot downloaded — go raise the foal 🐴");
+});
+
+render();
+</script>
+</body>
+</html>
