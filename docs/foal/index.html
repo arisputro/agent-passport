@@ -51,11 +51,13 @@ h1 .foal{color:var(--gold)}
 .btn-gold{background:linear-gradient(135deg,var(--gold),#e39a2d);color:#211704;box-shadow:0 10px 28px rgba(242,193,78,.28)}
 .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .fineprint{color:var(--muted);font-size:.86rem;margin-top:16px;max-width:60ch}
-.mascot-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+.mascot-card{background:radial-gradient(420px 340px at 50% 42%,#4a3f7d 0%,#2c2450 55%,var(--card) 100%);
+  border:1px solid var(--line);
   border-radius:28px;padding:22px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
 .mascot-card::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:70%;
-  background:radial-gradient(closest-side,rgba(242,193,78,.25),transparent);pointer-events:none}
-.mascot-card svg{width:min(380px,88%);height:auto;position:relative}
+  background:radial-gradient(closest-side,rgba(242,193,78,.4),transparent);pointer-events:none}
+.mascot-card svg{width:min(380px,88%);height:auto;position:relative;
+  filter:drop-shadow(0 0 14px rgba(255,223,138,.55)) drop-shadow(0 6px 18px rgba(0,0,0,.6))}
 .mascot-caption{position:relative;color:var(--muted);font-weight:650}
 .mascot-caption b{color:var(--gold2)}
 .stars{position:absolute;inset:0;pointer-events:none;color:rgba(255,223,138,.55);font-size:14px}
